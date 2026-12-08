@@ -20,7 +20,7 @@ Basado en:
 |---|---|---|---|
 | `/rooster-intake` | Link de Jira, clave de Jira, link de Notion o texto libre | Lee la fuente, junta el contexto (docs del repo, Confluence, código), conversa el **problema** sin solución y explora el código en modo lectura. Si la fuente es Notion, primero clasifica las tareas y pendientes que ya tiene la página | `spec.md` |
 | `/rooster-refine <id>` | El `id` del intake | Ojos frescos: preguntas abiertas **sin tocar la spec**. Después corta la tarea en stories atómicas y verticales, con 1–3 criterios G/W/T cada una. Solo el **qué** | `qa.md`, `stories.md` |
-| `/rooster-pair <id> <S#>` | Una story | Acuerda el **cómo técnico** (5 puntos como máximo), mide el estado inicial de los tests, arma la lista de tests (con caracterización si no hay cobertura), hace TDD de a un paso y cierra **explicando el diff por criterio** para que lo revises | código, `progress/<S#>.md` |
+| `/rooster-pair <id> <S#>` | Una story | Acuerda el **cómo técnico** (5 puntos como máximo), mide el estado inicial de los tests, arma la lista de tests (con caracterización si no hay cobertura), hace TDD de a un paso y cierra **explicando el diff por criterio** para que lo revises, con commit sugerido y **título + cuerpo de PR recomendados** | código, `progress/<S#>.md` |
 | `/rooster-owasp [diff\|ruta\|rama]` | Opcional | Revisión OWASP Top 10, solo lectura. Nunca la llama otra skill: la invocás vos | — (reporte en el chat) |
 
 `<id>` es la clave de Jira (`PAY-482`) o un slug corto que Claude propone y vos confirmás (`grafico-mensual`).
@@ -103,6 +103,12 @@ Claude: ✅ Pasa "parcial confirmado descuenta saldo" … Lista en verde.
         ### Criterio: parcial de $30 descuenta $30
         - refund_service.go:92 — el recálculo pasa a ConfirmRefund …
         Commit sugerido: fix(refunds): descontar saldo en reembolsos parciales [PAY-482]
+        PR sugerido:
+          deduct partial refunds from the merchant's available balance
+
+          - Recalculate the available balance when a refund is confirmed, not
+            only on total refunds, so partial refunds no longer leave the
+            balance stale.
 > (revisás el diff, commiteás vos) listo, revisado
 Claude: S1 → hecha. Siguiente: sesión nueva y /rooster-pair PAY-482 S2.
 ```

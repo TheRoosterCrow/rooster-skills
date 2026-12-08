@@ -93,8 +93,22 @@ When the list is green:
 ```
 
 4. Suggest the commit message(s), separating feature and refactor. If refactors appeared, suggest them; I decide (only with tests green, never mixed with the feature).
-5. If we learned something that applies to the whole repo, propose a line for `CLAUDE.md`. I decide.
-6. When I confirm I reviewed it, set the story to `hecha` in `stories.md` and tell me the next one (first `pendiente` whose requirements are `hecha`), to run in a **new session**.
+5. Recommend a **PR title and body** for the story, in a single code block so I can copy it. Follow this template exactly:
+
+```
+<title: imperative, lowercase start, no period, no type prefix, describes the whole change>
+
+- <what changed and the behavior that results, in terms of the problem it fixes>
+- <second change, if the story has one>
+```
+
+   - The title is the first line; then one blank line; then the body as bullets, wrapped at ~80 columns with a two-space continuation indent.
+   - One bullet per criterion or logical change, taken from the diff explanation above: say **what** changed and **why** / what the user or system sees now, not file names or test names.
+   - No extra sections (no "Test plan", checklists or headings) and no ticket noise in the title; if there is a Jira key, put it in the last body line only if the repo's recent history does it.
+   - Write it in the language of the repo's recent commits and PRs; if unclear, English.
+   - Only recommend it: never create the PR or run `gh`/git for it. I open the PR.
+6. If we learned something that applies to the whole repo, propose a line for `CLAUDE.md`. I decide.
+7. When I confirm I reviewed it, set the story to `hecha` in `stories.md` and tell me the next one (first `pendiente` whose requirements are `hecha`), to run in a **new session**.
 
 ## Git
 
