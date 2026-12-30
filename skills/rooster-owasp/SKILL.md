@@ -1,7 +1,7 @@
 ---
 name: rooster-owasp
 description: On-demand security review against the OWASP Top 10 of the current diff, a path or a branch. Read-only - reports findings with a concrete scenario and the smallest fix; never edits code.
-argument-hint: [diff | <path> | <base-branch>]
+argument-hint: "[diff | <path> | <base-branch>]"
 disable-model-invocation: true
 ---
 
