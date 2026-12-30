@@ -1,5 +1,9 @@
 # rooster-skills
 
+> **English summary.** Claude Code skills for working on **existing codebases** with AI while the developer stays in control: small steps, explicit checkpoints, and you own every change. The flow is `/rooster-intake` (define the problem from a Jira ticket, Notion page or free text → `spec.md`) → `/rooster-refine` (open questions and small vertical stories with Given/When/Then criteria) → `/rooster-pair` (one story per session: agree the approach, test-first in small steps, then explain the diff; Claude never touches git). `/rooster-owasp` is an on-demand, read-only OWASP Top 10 review. The skill instructions are in English, and Claude replies in Spanish.
+>
+> Install with `npx skills add TheRoosterCrow/rooster-skills -a claude-code`, or clone the repo and run `./install.sh` to symlink it into `~/.claude/skills`. MIT licensed.
+
 Skills de Claude Code para trabajar tareas sobre **código existente** con IA **sin soltar el volante**: pasos chicos, checkpoints explícitos y el desarrollador como dueño de cada cambio.
 
 Basado en:
@@ -165,6 +169,28 @@ Recomendación: corrélo en una **sesión nueva** al terminar una story o el tic
 
 ## Instalación
 
+Hay dos vías. Elegí según si querés **usar** las skills o **editarlas**.
+
+| | `npx skills add` | `./install.sh` |
+|---|---|---|
+| Para qué | **Usar** las skills | **Desarrollar o editar** las skills |
+| De dónde salen | Descarga una copia desde GitHub | Tu clon local del repo |
+| Cómo se actualiza | `npx skills update` | Al instante: son symlinks al clon (con `git pull` traés lo nuevo) |
+
+### Con el CLI de skills ([skills.sh](https://skills.sh))
+
+```bash
+npx skills add TheRoosterCrow/rooster-skills -a claude-code        # en el proyecto actual
+npx skills add TheRoosterCrow/rooster-skills -a claude-code -g     # global
+npx skills add TheRoosterCrow/rooster-skills --skill rooster-pair  # una sola skill
+npx skills add TheRoosterCrow/rooster-skills --list                # ver las skills sin instalar
+npx skills update                                                  # actualizar
+```
+
+El CLI guarda una copia descargada y la enlaza al directorio del agente. Editar tu clon de este repo no cambia esa copia.
+
+### Con `install.sh` (desde un clon)
+
 Crea symlinks en `~/.claude/skills`, así que si editás el repo se actualizan las skills. No sobrescribe nada que no sea un symlink propio.
 
 ```bash
@@ -172,6 +198,20 @@ Crea symlinks en `~/.claude/skills`, así que si editás el repo se actualizan l
 ./install.sh --target <repo>/.claude/skills    # solo para un repo
 ./install.sh --uninstall                       # quitar
 ```
+
+## Validación del formato
+
+Las skills siguen el [spec de Agent Skills](https://agentskills.io/specification). Se pueden validar con [`skills-ref`](https://github.com/agentskills/agentskills/tree/main/skills-ref), una herramienta en Python que no está en npm:
+
+```bash
+skills-ref validate ./skills/rooster-intake
+```
+
+El único error esperado es `Unexpected fields in frontmatter: argument-hint, disable-model-invocation`. Son campos propios de Claude Code que el spec genérico no contempla, y se mantienen a propósito: sin `disable-model-invocation` las skills podrían ejecutarse solas.
+
+## Licencia y créditos
+
+[MIT](LICENSE). Basado en [nschurmann/hola-ai](https://github.com/nschurmann/hola-ai) (MIT, © 2026 Nicolas Schurmann). Su aviso de licencia está en [`THIRD_PARTY_NOTICES`](THIRD_PARTY_NOTICES).
 
 ## Estructura
 
@@ -183,5 +223,7 @@ rooster-skills/
 │   ├── rooster-pair/SKILL.md
 │   └── rooster-owasp/SKILL.md
 ├── install.sh
+├── LICENSE
+├── THIRD_PARTY_NOTICES
 └── README.md
 ```
